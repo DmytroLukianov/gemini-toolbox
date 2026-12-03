@@ -1,6 +1,6 @@
 ---
 name: gmail-priority-digest
-description: Scan, filter, prioritize, and summarize recent Gmail messages over a requested timeframe (such as the last 1 day, 1 week, or 1 month). Use when the user asks to check, triage, summarize, or digest recent emails, find important messages, or review their inbox for urgent items, security alerts, accounting/tax documents, government notices, and notable promotions.
+description: Scan, filter, prioritize, and summarize recent Gmail messages over a requested timeframe (such as the last 1 day, 1 week, or 1 month). Use when the user asks to check, triage, summarize, or digest recent emails, find important messages, or review their inbox for urgent items, security alerts, accounting/tax documents, government notices, and notable promotions. Requires Gmail MCP (or a Gmail integration) in order to use this skill.
 ---
 
 # Gmail Priority Digest
