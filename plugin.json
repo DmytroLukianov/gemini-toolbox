@@ -1,0 +1,12 @@
+{
+  "name": "gemini-toolbox",
+  "displayName": "Gemini Toolbox",
+  "description": "Gmail inbox triage and priority digest skills for Gemini and Antigravity, with strict secret masking and English/Ukrainian output.",
+  "version": "0.1.0",
+  "repository": "https://github.com/DmytroLukianov/gemini-toolbox",
+  "suggestedPrompts": [
+    "Summarize and prioritize my Gmail messages from the last 7 days",
+    "Check my inbox from the last 30 days for security, tax, or government emails",
+    "Зроби пріоритетний дайджест моєї пошти Gmail за останній тиждень"
+  ]
+}
