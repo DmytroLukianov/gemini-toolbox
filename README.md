@@ -1,6 +1,6 @@
 # Gemini Toolbox
 
-A collection of reusable skills for Gemini and Antigravity focused on triaging, prioritizing, and summarizing Gmail inboxes safely and concisely.
+A collection of reusable skills for **Gemini Web (`gemini.google.com`)**, Gemini CLI, and Antigravity focused on triaging, prioritizing, and summarizing Gmail inboxes safely and concisely.
 
 ## Skills Included
 
@@ -25,41 +25,47 @@ A collection of reusable skills for Gemini and Antigravity focused on triaging, 
 
 ## Prerequisites
 
-Both skills require a Gmail integration / MCP server exposing the following tools:
-- `gmail:list_threads` or `gmail:search_threads`
-- `gmail:batch_get_messages`
-- `gmail:get_thread`
+- **Gemini Web (`gemini.google.com`):** Ensure the **Gmail / Google Workspace** app connection is enabled in your Gemini settings so Gemini can read your Gmail threads.
+- **CLI / IDE Agents:** Requires a Gmail integration or MCP server exposing `gmail:list_threads` (or `gmail:search_threads`), `gmail:batch_get_messages`, and `gmail:get_thread`.
 
-## Installation
+## How to Add to Gemini Web (`gemini.google.com`)
 
-### Option 1: Antigravity CLI (`agy`)
+### Method 1: Upload `SKILL.md` (Recommended)
 
-Install the full repository as a plugin:
+1. Download the `SKILL.md` file you want from this repository:
+   - English: [`skills/gmail-priority-digest/SKILL.md`](./skills/gmail-priority-digest/SKILL.md)
+   - Ukrainian: [`skills/gmail-priority-digest-ua/SKILL.md`](./skills/gmail-priority-digest-ua/SKILL.md)
+   *(Or download the repository as a `.zip` / zip a single skill folder with `SKILL.md` at its root.)*
+2. Open **[gemini.google.com](https://gemini.google.com)**.
+3. In the left sidebar, click **Customize** (or **More** → **Customize**) and select **Skills**.
+4. Click **Add / Create skill** and choose **Upload**.
+5. Upload the `SKILL.md` file (or `.zip` bundle) and save — Gemini automatically reads the YAML frontmatter (`name` and `description`).
 
-```bash
-agy plugin install https://github.com/DmytroLukianov/gemini-toolbox
-```
+### Method 2: Create & Paste Manually
 
-### Option 2: Project Workspace
+1. On **[gemini.google.com](https://gemini.google.com)**, open **Customize → Skills** and click **Create skill**.
+2. Set the **Name** (e.g. `gmail-priority-digest` or `gmail-priority-digest-ua`) and **Description** from the frontmatter at the top of `SKILL.md`.
+3. Paste the Markdown body (everything below the `---` frontmatter block) into **Instructions** and click **Save**.
 
-Copy one or both skill folders into your project's `.agents/skills/` directory:
+### Using the Skill in Chat
 
-```text
-.agents/skills/
-├── gmail-priority-digest/
-│   └── SKILL.md
-└── gmail-priority-digest-ua/
-    └── SKILL.md
-```
+- **Manual trigger:** Type `/gmail-priority-digest` or `/gmail-priority-digest-ua` in the Gemini chat box followed by your timeframe (for example, `/gmail-priority-digest last 7 days`).
+- **Automatic trigger:** Ask naturally (e.g., *"Summarize and prioritize my Gmail messages from the last week"*), and Gemini will match the skill automatically based on its description.
 
-### Option 3: Global Skills Directory
+## Other Installation Options (CLI & IDE)
 
-Copy the desired folder(s) from `skills/` into your global skills directory (for example, `~/.gemini/skills/`).
+- **Antigravity CLI (`agy`):**
+  ```bash
+  agy plugin install https://github.com/DmytroLukianov/gemini-toolbox
+  ```
+- **Project Workspace:** Copy the desired folder(s) from `skills/` into your project's `.agents/skills/` directory.
+- **Global Skills Directory:** Copy the desired folder(s) from `skills/` into `~/.gemini/skills/`.
 
 ## Example Prompts
 
-- *"Summarize and prioritize my Gmail messages from the last 7 days."*
+- `/gmail-priority-digest last 7 days`
 - *"Check my inbox for the last month — focus on security alerts, tax/accounting, and government notices."*
+- `/gmail-priority-digest-ua за останній тиждень`
 - *"Зроби пріоритетний дайджест моєї пошти Gmail за останній тиждень."*
 
 ## Repository Structure
