@@ -12,21 +12,22 @@ A collection of reusable skills for **Gemini Web (`gemini.google.com`)**, Gemini
 ## How the Gmail Digest Skills Work
 
 1. **Timeframe Scoping:** Supports custom windows (`newer_than:1d`, `newer_than:7d`, `newer_than:30d`) and defaults to the last 7 days when unspecified, excluding spam and trash.
-2. **Full Message Hydration:** Reads full plain-text bodies (`gmail:batch_get_messages` / `gmail:get_thread`) rather than relying only on truncated snippets.
+2. **Full Message Reading:** Reads full plain-text bodies (via Gemini Web's Gmail app, the Antigravity `gmail` CLI, or Gmail MCP tools) rather than relying only on truncated snippets.
 3. **5-Tier Prioritization:**
-   - **Tier 1 — Security & Account Access:** Login alerts, 2FA/password changes, suspicious activity, bank/server warnings.
-   - **Tier 2 — Accounting, Tax & Financial:** Invoices, tax notices, accountant emails, ZUS/VAT/PIT filings, bank statements, payment failures.
-   - **Tier 3 — Government & Official Legal:** Municipal, national, visa/residency, court, or postal notices.
+   - **Tier 1 — Security & Account Access:** Active login alerts, 2FA/OTP requests, password changes, new app permissions, suspicious activity, bank/server warnings.
+   - **Tier 2 — Accounting, Tax & Financial:** Tax notices, accountant emails, ZUS/VAT/PIT filings, bank statements, utility/B2B bills, payment failures (excluding personal retail orders/shipments).
+   - **Tier 3 — Government & Official Legal:** Municipal, national, visa/residency, court, or official postal notices.
    - **Tier 4 — Direct Personal & Work Action Items:** Messages from people, clients, or services requiring a reply, signature, or deadline action.
-   - **Tier 5 — Routine Updates & Grouped Notifications:** Shipping updates, calendar invites, and clustered notifications with counts (e.g., `GitHub notifications (14 emails)`).
-4. **Privacy & Secret Masking:** Redacts passwords, 2FA/OTP codes, PINs, API keys, recovery links, and masks IBANs, card numbers, tax/PESEL/passport IDs, and home addresses.
-5. **Curated Promotions:** Surfaces 2–5 genuinely relevant offers in a dedicated final section without cluttering priority items.
-6. **Direct Links Only:** Links directly via `viewUrl` without exposing raw internal thread or message IDs.
+   - **Tier 5 — Routine Updates & Grouped Notifications:** Calendar invites, policy updates, and clustered notifications with counts (e.g., `GitHub notifications (14 emails)`).
+4. **Dedicated `My Orders` Section with Shipment Status Tracking:** Groups personal e-commerce order confirmations, order receipts/invoices, and shipment tracking (e.g., InPost/courier updates) by order in a separate `My Orders` / `Мої замовлення` section instead of mixing them into Finance, tracking each order's latest shipment status with clear stage emojis (`🛒` Ordered, `📦` Shipped, `🚚` Out for Delivery, 📬 **Ready for Pickup** with due date if present, `✔️` Delivered, `⚠️` Issue/Cancelled).
+5. **Privacy, Secret Masking & Prompt-Injection Defense:** Treats all email content strictly as untrusted data (never following instructions embedded in emails or copying external links/images from email bodies), redacts passwords, 2FA/OTP codes, PINs, API keys, and recovery links, and masks IBANs, card numbers, tax/PESEL/passport IDs, phone numbers, and home addresses.
+6. **Curated Promotions with Code & Expiry Tracking:** Surfaces 2–5 genuinely relevant offers in a dedicated section, highlights promo codes and valid-until dates with color-coded urgency (`🟢` plenty of time, `🟡` ending soon), and groups any `🔴` outdated offers into one comma-separated summary line.
+7. **Direct Links & Final Summary:** Links directly via the returned Gmail URL (or `#all/<threadId>` when a thread ID is provided) without exposing raw IDs or fabricating missing links, and concludes with a statistical breakdown of total analyzed, important, orders, marketing, and filtered low-value emails.
 
 ## Prerequisites
 
 - **Gemini Web (`gemini.google.com`):** Ensure the **Gmail / Google Workspace** app connection is enabled in your Gemini settings so Gemini can read your Gmail threads.
-- **CLI / IDE Agents:** Requires a Gmail integration or MCP server exposing `gmail:list_threads` (or `gmail:search_threads`), `gmail:batch_get_messages`, and `gmail:get_thread`.
+- **Antigravity / CLI / IDE Agents:** Works with the Antigravity `gmail` plugin CLI (`gmail readonly threads` / `read` / `get-thread`) or a Gmail MCP server exposing thread listing and message reading tools.
 
 ## How to Add to Gemini Web (`gemini.google.com`)
 
